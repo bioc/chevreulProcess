@@ -2,6 +2,9 @@
 
 ## Changes that affect results
 
+* `sce_de()` reports fold changes for `cluster1` relative to `cluster2`.
+  Earlier versions compared clusters in sorted order, so the signs were
+  reversed when the higher cluster was given first (#14).
 * Highly variable genes are now chosen with scrapper, because the scran
   functions used before are deprecated (#10). The trend is fitted differently,
   so the genes chosen by `get_variable_features()`, and the PCA, embeddings and
