@@ -58,9 +58,9 @@ get_sce_metadata <- function(object) {
 #' get_variable_features(small_example_dataset)
 get_variable_features <- function(object, experiment = "gene") {
     if (experiment == mainExpName(object)) {
-        getTopHVGs(object)
+        find_variable_features(object)
     } else if (experiment %in% altExpNames(object)) {
-        getTopHVGs(altExp(object, experiment))
+        find_variable_features(altExp(object, experiment))
     }
 }
 

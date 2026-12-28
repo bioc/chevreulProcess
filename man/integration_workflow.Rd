@@ -21,7 +21,7 @@ resulting integrated object will be identified with corresponding values in
 \item{excluded_cells}{named list of cells to exclude}
 
 \item{resolution}{value(s) to control the clustering resolution
-via \code{scran::findMarkers}}
+of \code{sce_cluster}}
 
 \item{experiment_name}{arbitrary name to identify experiment}
 

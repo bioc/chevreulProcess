@@ -137,11 +137,11 @@ sce_reduce_dimensions <- function(object, experiment = "gene", ...) {
         npcs <- 50
     }
     if ("gene" == experiment) {
-        object <- runPCA(x = object, subset_row = getTopHVGs(stats = object), 
+        object <- runPCA(x = object, subset_row = find_variable_features(object), 
                          ncomponents = npcs, ...)
     } else {
         object <- runPCA(x = object, altexp = experiment, 
-                         subset_row = getTopHVGs(stats = object), 
+                         subset_row = find_variable_features(object), 
                          ncomponents = npcs, ...)
     }
     

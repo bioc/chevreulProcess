@@ -2,11 +2,13 @@ clustered <- small_example_dataset
 colData(clustered)[["gene_snn_res.0.6"]] <-
     factor(rep(1:2, length.out = ncol(clustered)))
 
-test_that("sce_de reports scran log2 fold changes unchanged", {
+test_that("sce_de reports differences in mean log2 expression", {
     de <- sce_de(clustered, 1, 2, resolution = 0.6, tests = "t")[["t"]]
-    expected <- scran::findMarkers(
-        clustered, groups = clustered[["gene_snn_res.0.6"]])[[1]]
-    expect_equal(de$avg_log2FC, expected[de$symbol, "summary.logFC"])
+    in_cluster1 <- clustered[["gene_snn_res.0.6"]] == 1
+    expression <- as.matrix(logcounts(clustered))[de$symbol, ]
+    expect_equal(de$avg_log2FC, 
+                 unname(rowMeans(expression[, in_cluster1]) - 
+                            rowMeans(expression[, !in_cluster1])))
 })
 
 test_that("sce_de runs every test it offers", {

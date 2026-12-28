@@ -65,6 +65,6 @@ transcripts_to_genes <- function(transcripts) {
 #'
 add_percent_mito <- function(object, experiment = "gene") {
     is.mito <- grepl("^MT-", rownames(object), ignore.case = TRUE)
-    object <- addPerCellQCMetrics(object, subsets = list(Mito = is.mito))
+    object <- add_cell_qc(object, subsets = list(Mito = is.mito))
     return(object)
 }

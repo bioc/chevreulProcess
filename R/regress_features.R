@@ -14,14 +14,14 @@ regress_cell_cycle <- function(object) {
         object <- annotate_cell_cycle(object)
     }
     if (!any(str_detect(names(assays(object)), pattern = ".*corrected*"))) {
-        dec.nocycle <- modelGeneVar(object, block = colData(object)[["Phase"]])
         reg.nocycle <- regressBatches(object, batch = colData(object)[["Phase"]])
         
         assay(object, "corrected") <- assay(reg.nocycle, "corrected")
         
         object <- runPCA(object,
             exprs_values = "corrected",
-            subset_row = getTopHVGs(dec.nocycle, prop = 0.1)
+            subset_row = find_variable_features(
+                object, block = colData(object)[["Phase"]], prop = 0.1)
         )
 
         original_experiment <- mainExpName(object)

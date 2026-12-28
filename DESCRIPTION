@@ -1,7 +1,7 @@
 Type: Package
 Package: chevreulProcess
 Title: Tools for managing SingleCellExperiment objects as projects
-Version: 1.7.2
+Version: 1.7.3
 Authors@R: c(
     person("Kevin", "Stachelek", , "kevin.stachelek@gmail.com", 
     role = c("aut", "cre"), comment = c(ORCID = "0000-0003-2085-695X")),
@@ -31,12 +31,14 @@ Imports:
     ensembldb,
     fs,
     glue,
+    matrixStats,
     methods,
     purrr,
     RSQLite,
     S4Vectors,
     scran,
-    scuttle,
+    scrapper (>= 1.8.0),
+    stats,
     stringr,
     tibble,
     tidyselect,
@@ -44,6 +46,7 @@ Imports:
 Suggests:
     BiocStyle,
     knitr,
+    Matrix,
     megadepth,
     RefManageR,
     rmarkdown,

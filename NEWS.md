@@ -1,3 +1,21 @@
+# chevreulProcess 1.7.3
+
+## Changes that affect results
+
+* Highly variable genes are now chosen with scrapper, because the scran
+  functions used before are deprecated (#10). The trend is fitted differently,
+  so the genes chosen by `get_variable_features()`, and the PCA, embeddings and
+  clusters that `sce_process()` and `regress_cell_cycle()` derive from them,
+  can differ from earlier versions.
+
+## Other changes
+
+* Replaced the remaining deprecated scran and scuttle functions (#10).
+  Normalized values, quality metrics and the results of `sce_de()` and
+  `find_all_markers()` are unchanged by this.
+* `sce_calcn()` replaces metrics that are already present instead of adding
+  duplicate columns.
+
 # chevreulProcess 1.7.2
 
 * The human annotation (EnsDb.Hsapiens.v86) is loaded only when it is needed,

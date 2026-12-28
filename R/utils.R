@@ -94,14 +94,13 @@ record_experiment_data <- function(object,
 #' data(small_example_dataset)
 #' sce_calcn(small_example_dataset)
 sce_calcn <- function(object) {
-    object <- addPerCellQC(object)
+    object <- add_cell_qc(object)
     main_exp_name <- mainExpName(object) %||% "main"
     object[[glue("nFeature_{main_exp_name}")]] <- object$detected
     object[[glue("nCount_{main_exp_name}")]] <- object$sum
 
     for (alt_exp_name in altExpNames(object)) {
-        altExp(object, alt_exp_name) <- addPerCellQC(altExp(object, 
-                                                            alt_exp_name))
+        altExp(object, alt_exp_name) <- add_cell_qc(altExp(object, alt_exp_name))
         altExp(object, alt_exp_name)[[glue("nFeature_{alt_exp_name}")]] <- 
             altExp(object, alt_exp_name)[["detected"]]
         altExp(object, alt_exp_name)[[glue("nCount_{alt_exp_name}")]] <- 

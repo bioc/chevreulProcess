@@ -55,7 +55,8 @@ sce_de <- function(object, cluster1, cluster2, resolution = 0.2,
     test_list <- vector("list", length(tests))
     for (test in tests) {
         message(test)
-        de <- findMarkers(object, test.type = test)
+        de <- find_group_markers(logcounts(object), colLabels(object), 
+                                 test = test)
         if (featureType == "transcript") {
             de_cols <- c("enstxp", "ensgene", "symbol", "p_val" = "p.value",
                          "avg_log2FC", "pct.1", "pct.2", "p_val_adj" = "FDR")
@@ -105,7 +106,7 @@ sce_preprocess <-
     object <- computeSumFactors(object, clusters = clusters)
     # summary(sizeFactors(object))
 
-    object <- logNormCounts(object)
+    object <- log_normalize(object)
 
     return(object)
 }
@@ -167,9 +168,8 @@ stash_marker_features <- function(object, group_by, experiment = "gene",
     message("stashing markers for ", group_by)
     markers <- list()
     markers <-
-        findMarkers(object, test.type = "t", 
-                    groups = colData(object)[[group_by]]) |>
-        map(as.data.frame) |>
+        find_group_markers(logcounts(object), colData(object)[[group_by]], 
+                           test = "t") |>
         map(rownames_to_column, "feature") |>
         bind_rows(.id = "group") |>
         group_by(group) |>
@@ -204,9 +204,8 @@ sce_cluster <- function(object = object, resolution = 0.6,
         for (i in resolution) {
             message(glue("clustering at {i} resolution"))
             cluster_labels <- 
-                clusterCells(object,
-                             use.dimred = reduction,
-                             BLUSPARAM = NNGraphParam(
+                clusterRows(as.matrix(reducedDim(object, reduction)),
+                            BLUSPARAM = NNGraphParam(
                                  cluster.fun = "louvain", 
                                  cluster.args = list(resolution = i))
             )
@@ -214,9 +213,8 @@ sce_cluster <- function(object = object, resolution = 0.6,
         }
     } else if (length(resolution) == 1) {
         message(glue("clustering at {resolution} resolution"))
-        cluster_labels <- clusterCells(object,
-                                       use.dimred = reduction,
-                                       BLUSPARAM = NNGraphParam(
+        cluster_labels <- clusterRows(as.matrix(reducedDim(object, reduction)),
+                                      BLUSPARAM = NNGraphParam(
                                            cluster.fun = "louvain", 
                                            cluster.args = 
                                                list(resolution = resolution))

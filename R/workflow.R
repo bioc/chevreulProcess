@@ -7,7 +7,7 @@
 #' 'batch' metadata
 #' @param excluded_cells named list of cells to exclude
 #' @param resolution value(s) to control the clustering resolution
-#' via `scran::findMarkers`
+#' of `sce_cluster`
 #' @param experiment_name arbitrary name to identify experiment
 #' @param organism either "human" or "mouse"
 #' @param ... extra args passed to sce_integrate
