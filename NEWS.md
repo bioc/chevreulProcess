@@ -1,3 +1,11 @@
+# chevreulProcess 1.6.2
+
+## Changes that affect results
+
+* `sce_de()` reports fold changes for `cluster1` relative to `cluster2`.
+  Earlier versions compared clusters in sorted order, so the signs were
+  reversed when the higher cluster was given first (#14).
+
 # chevreulProcess 1.6.1
 
 ## Changes that affect results

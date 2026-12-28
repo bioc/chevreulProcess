@@ -3,7 +3,7 @@
 #'
 #'
 #' @param object a SingleCellExperiment object
-#' @param cluster1 cluster 1
+#' @param cluster1 cluster 1. Positive fold changes mean higher expression here
 #' @param cluster2 cluster 2
 #' @param resolution resolution
 #' @param diffex_scheme scheme for differential expression
@@ -59,7 +59,7 @@ sce_de <- function(object, cluster1, cluster2, resolution = 0.2,
         if (featureType == "transcript") {
             de_cols <- c("enstxp", "ensgene", "symbol", "p_val" = "p.value",
                          "avg_log2FC", "pct.1", "pct.2", "p_val_adj" = "FDR")
-            de <- de[[1]] |>
+            de <- de[[as.character(cluster1[[1]])]] |>
                 as.data.frame() |>
                 rownames_to_column("enstxp") |>
                 left_join(grch38_tx2gene, by = "enstxp") |>
@@ -72,7 +72,7 @@ sce_de <- function(object, cluster1, cluster2, resolution = 0.2,
             de_cols <- c("ensgene", "symbol", 
                          "p_val" = "p.value", "avg_log2FC",
                          "pct.1", "pct.2", "p_val_adj" = "FDR")
-            de <- de[[1]] |>
+            de <- de[[as.character(cluster1[[1]])]] |>
                 as.data.frame() |>
                 rownames_to_column("symbol") |>
                 left_join(grch38, by = "symbol")

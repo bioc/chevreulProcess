@@ -17,7 +17,7 @@ sce_de(
 \arguments{
 \item{object}{a SingleCellExperiment object}
 
-\item{cluster1}{cluster 1}
+\item{cluster1}{cluster 1. Positive fold changes mean higher expression here}
 
 \item{cluster2}{cluster 2}
 
